@@ -135,6 +135,16 @@ A grafikus indítóban megadható egy figyelt mappa (beírva, tallózva vagy beh
 - Az utolsó futás eredménye az ablakban látszik, a teljes kimenete a `figyelo.log`-ban. Egy hibás képet a következő mappaváltozáskor újra megpróbál.
 - Az utoljára figyelt mappát a `watch_folder.txt` őrzi meg; a figyelés indításkor nem indul el magától.
 
+### Gyorsindítás: fájlok rádobása a tálcára
+
+Ha az `app.py` fájlokat vagy mappákat kap argumentumként, nem nyitja meg az ablakot, hanem rögtön elindítja velük a konvertert. Ez ugyanaz, mintha behúznád őket az ablakba és megnyomnád a Startot.
+
+A Windows 10 a **rögzített** tálcaikonra dobott fájlokat nem adja át a programnak, csak az ugrólistára rögzíti őket. Ezért a tálcára egy eszköztár kell:
+
+1. Jobb klikk a tálcán → Eszköztárak → Új eszköztár… → válaszd ki a `D:\_KepKonvForFilesOrDirs\Talca` mappát.
+2. A tálcán megjelenik a `KepKonv` ikon (a `Talca\KepKonv.lnk`, ami a `pythonw.exe app.py`-t indítja). Az eszköztár nevét és a címkét jobb klikk → „Szöveg megjelenítése” / „Cím megjelenítése” kikapcsolásával lehet elrejteni.
+3. Fájlokat vagy mappákat erre az ikonra dobva azonnal elindul a konverter. Kattintásra a megszokott beállító ablak nyílik meg.
+
 
 # CLI képernyőmentés
 

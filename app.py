@@ -49,6 +49,20 @@ def find_faststone_exe():
                 return path
     return None
 
+def launch_converter_in_cmd(script_path, paths):
+    """A konverter indítása új parancssori ablakban a megadott fájlokkal/mappákkal (ez a Start gomb)."""
+    command = f'python "{script_path}" ' + " ".join(f'"{path}"' for path in paths)
+    subprocess.Popen(f'start cmd /K {command}', shell=True)
+
+
+def show_error_without_window(title, message):
+    """Hibaüzenet akkor is, ha a főablak nem nyílik meg (pl. parancsikonra dobott fájloknál)."""
+    root = tk.Tk()
+    root.withdraw()
+    messagebox.showerror(title, message)
+    root.destroy()
+
+
 class App(TkinterDnD.Tk):
     def __init__(self, script_path):
         super().__init__()
@@ -203,14 +217,8 @@ class App(TkinterDnD.Tk):
             messagebox.showwarning("No Files", "Please drag and drop files first.")
             return
 
-        # Prepare the argument list for the script, joining the files as arguments
-        command = f'python "{self.script_path}" ' + " ".join([f'"{file}"' for file in self.file_list])
-
         try:
-            # Run the script in a new command window
-            subprocess.Popen(f'start cmd /K {command}', shell=True)
-        except subprocess.CalledProcessError as e:
-            messagebox.showerror("Error", f"An error occurred: {e}")
+            launch_converter_in_cmd(self.script_path, self.file_list)
         except Exception as e:
             messagebox.showerror("Error", f"An unexpected error occurred: {e}")
 
@@ -483,6 +491,15 @@ class App(TkinterDnD.Tk):
 if __name__ == "__main__":
     # A konverter script az app mellett van - dinamikusan állapítjuk meg
     script_path = os.path.join(get_app_dir(), "KepKonvForFilesOrDirs.py")
+
+    # Parancsikonra dobott fájlok/mappák: ablak nélkül, rögtön a konverter indul (mint behúzás + Start)
+    dropped = sys.argv[1:]
+    if dropped:
+        try:
+            launch_converter_in_cmd(script_path, dropped)
+        except Exception as e:
+            show_error_without_window("Hiba", f"Nem sikerült elindítani a konvertert:\n{e}")
+        sys.exit()
 
     app = App(script_path)
     app.mainloop()
